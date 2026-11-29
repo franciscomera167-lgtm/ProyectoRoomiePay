@@ -27,7 +27,7 @@ public class Roommate {
         if (porcentaje < 75.0) {
             return String.format("VERDE (%.1f%% utilizado)", porcentaje);
         } else if (porcentaje < 100.0) {
-            return String.format("AMARILLO - Precaución (%.1f%% utilizado)", porcentaje);
+            return String.format("AMARILLO - Precaucion (%.1f%% utilizado)", porcentaje);
         } else {
             double exceso = totalConsumido - presupuestoMaximo;
             return String.format("ROJO - Sobregasto de $%.2f (%.1f%%)", exceso, porcentaje);
@@ -35,7 +35,7 @@ public class Roommate {
     }
 
     public String mostrarInformacion() {
-        return String.format("Cédula: %s | Nombre: %s | Presupuesto: $%.2f | Pagado: $%.2f | Consumido: $%.2f | Saldo: $%.2f",
+        return String.format("Cedula: %s | Nombre: %s | Presupuesto: $%.2f | Pagado: $%.2f | Consumido: $%.2f | Saldo: $%.2f",
                 cedula, nombre, presupuestoMaximo, totalPagado, totalConsumido, calcularSaldoNeto());
     }
 

@@ -14,7 +14,6 @@ public class MotorBalances {
         return Math.round(suma * 100.0) / 100.0;
     }
 
-    // Heurística voraz (Greedy) que empareja al mayor deudor con el mayor acreedor
     public ArrayList<Transferencia> generarPlanLiquidacion(ArrayList<Roommate> roommates) {
         ArrayList<Transferencia> plan = new ArrayList<>();
         ArrayList<Roommate> deudores = new ArrayList<>();

@@ -39,8 +39,8 @@ public class Gasto extends Movimiento {
 
     @Override
     public String mostrarInformacion() {
-        String nombrePagador = (pagador != null) ? pagador.getNombre() : "Fondo Común";
-        return super.mostrarInformacion() + String.format(" | Cat: %s | Pagó: %s | Beneficiarios: %d ($%.2f c/u)",
+        String nombrePagador = (pagador != null) ? pagador.getNombre() : "Fondo Comun";
+        return super.mostrarInformacion() + String.format(" | Cat: %s | Pago: %s | Beneficiarios: %d ($%.2f c/u)",
                 categoria, nombrePagador, beneficiarios.size(), calcularPorPersona());
     }
 }

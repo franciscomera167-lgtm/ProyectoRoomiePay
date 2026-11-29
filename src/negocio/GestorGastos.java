@@ -13,7 +13,7 @@ public class GestorGastos {
     public GestorGastos() {
         categorias.add("Comida");
         categorias.add("Arriendo");
-        categorias.add("Servicios Básicos");
+        categorias.add("Servicios Basicos");
         categorias.add("Limpieza");
     }
 
