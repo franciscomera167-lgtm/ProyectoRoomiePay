@@ -5,6 +5,7 @@ public class PenalizacionTurno extends Movimiento {
     private Roommate responsable;
     private Roommate suplente;
     private boolean cumplido;
+    private boolean evaluado;
 
     public PenalizacionTurno(int id, String descripcion, double monto, String fecha, Roommate responsable) {
         super(id, descripcion, monto, fecha);
@@ -14,6 +15,8 @@ public class PenalizacionTurno extends Movimiento {
     }
 
     public void registrarCumplimiento(boolean cumplido, Roommate suplente) {
+        if (evaluado) return;
+        this.evaluado = true;
         this.cumplido = cumplido;
         this.suplente = suplente;
         if (!cumplido) {
@@ -33,11 +36,13 @@ public class PenalizacionTurno extends Movimiento {
 
     @Override
     public String mostrarInformacion() {
-        String estado = cumplido ? "CUMPLIDO" : "PENALIZADO ($" + String.format("%.2f", monto) + ")";
+        String estado = !evaluado ? "PENDIENTE" : cumplido ? "CUMPLIDO" : "PENALIZADO ($" + String.format("%.2f", monto) + ")";
         return super.mostrarInformacion() + " | Tarea: " + nombreTarea + " | Responsable: " + responsable.getNombre() + " | Estado: " + estado;
     }
 
+    public boolean isEvaluado() { return evaluado; }
     public boolean isCumplido() { return cumplido; }
     public Roommate getResponsable() { return responsable; }
     public Roommate getSuplente() { return suplente; }
 }
+

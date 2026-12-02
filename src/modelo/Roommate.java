@@ -5,6 +5,7 @@ public class Roommate {
     private String nombre;
     private String correo;
     private double presupuestoMaximo;
+    private long ajusteLiquidacion;
     private double totalPagado;
     private double totalConsumido;
 
@@ -18,7 +19,15 @@ public class Roommate {
     }
 
     public double calcularSaldoNeto() {
-        return Math.round((totalPagado - totalConsumido) * 100.0) / 100.0;
+        return saldoEnCentavos() / 100.0;
+    }
+
+    public long saldoEnCentavos() {
+        return Dinero.aCentavos(totalPagado) - Dinero.aCentavos(totalConsumido) + ajusteLiquidacion;
+    }
+
+    void aplicarLiquidacion(long centavos) {
+        ajusteLiquidacion += centavos;
     }
 
     public String verificarSemaforo() {

@@ -16,14 +16,18 @@ public class Transferencia {
     }
 
     public void registrarComprobante(String comprobante) {
-        this.comprobante = comprobante;
-        this.estado = "EN_REVISION";
+        if (!"PAGADO".equals(estado)) {
+            this.comprobante = comprobante;
+            this.estado = "EN_REVISION";
+        }
     }
 
     public void confirmarPago(String comprobante) {
-        if (comprobante != null && !comprobante.isEmpty()) {
-            this.comprobante = comprobante;
-        }
+        if ("PAGADO".equals(estado) || comprobante == null || comprobante.isBlank()) return;
+        this.comprobante = comprobante;
+        long centavos = Dinero.aCentavos(monto);
+        deudor.aplicarLiquidacion(centavos);
+        acreedor.aplicarLiquidacion(-centavos);
         this.estado = "PAGADO";
     }
 

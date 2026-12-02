@@ -7,26 +7,26 @@ import java.util.ArrayList;
 public class MotorBalances {
 
     public double verificarSumaCero(ArrayList<Roommate> roommates) {
-        double suma = 0.0;
+        long suma = 0;
         for (Roommate r : roommates) {
-            suma += r.calcularSaldoNeto();
+            suma += r.saldoEnCentavos();
         }
-        return Math.round(suma * 100.0) / 100.0;
+        return suma / 100.0;
     }
 
     public ArrayList<Transferencia> generarPlanLiquidacion(ArrayList<Roommate> roommates) {
         ArrayList<Transferencia> plan = new ArrayList<>();
         ArrayList<Roommate> deudores = new ArrayList<>();
         ArrayList<Roommate> acreedores = new ArrayList<>();
-        ArrayList<Double> saldosDeudores = new ArrayList<>();
-        ArrayList<Double> saldosAcreedores = new ArrayList<>();
+        ArrayList<Long> saldosDeudores = new ArrayList<>();
+        ArrayList<Long> saldosAcreedores = new ArrayList<>();
 
         for (Roommate r : roommates) {
-            double s = r.calcularSaldoNeto();
-            if (s < -0.01) {
+            long s = r.saldoEnCentavos();
+            if (s < 0) {
                 deudores.add(r);
                 saldosDeudores.add(Math.abs(s));
-            } else if (s > 0.01) {
+            } else if (s > 0) {
                 acreedores.add(r);
                 saldosAcreedores.add(s);
             }
@@ -43,23 +43,23 @@ public class MotorBalances {
                 if (saldosAcreedores.get(i) > saldosAcreedores.get(idxMaxAcreedor)) idxMaxAcreedor = i;
             }
 
-            double deuda = saldosDeudores.get(idxMaxDeudor);
-            double credito = saldosAcreedores.get(idxMaxAcreedor);
-            double montoTransferir = Math.min(deuda, credito);
+            long deuda = saldosDeudores.get(idxMaxDeudor);
+            long credito = saldosAcreedores.get(idxMaxAcreedor);
+            long montoTransferir = Math.min(deuda, credito);
 
-            plan.add(new Transferencia(deudores.get(idxMaxDeudor), acreedores.get(idxMaxAcreedor), montoTransferir));
+            plan.add(new Transferencia(deudores.get(idxMaxDeudor), acreedores.get(idxMaxAcreedor), montoTransferir / 100.0));
 
-            double nuevaDeuda = Math.round((deuda - montoTransferir) * 100.0) / 100.0;
-            double nuevoCredito = Math.round((credito - montoTransferir) * 100.0) / 100.0;
+            long nuevaDeuda = deuda - montoTransferir;
+            long nuevoCredito = credito - montoTransferir;
 
-            if (nuevaDeuda <= 0.01) {
+            if (nuevaDeuda == 0) {
                 deudores.remove(idxMaxDeudor);
                 saldosDeudores.remove(idxMaxDeudor);
             } else {
                 saldosDeudores.set(idxMaxDeudor, nuevaDeuda);
             }
 
-            if (nuevoCredito <= 0.01) {
+            if (nuevoCredito == 0) {
                 acreedores.remove(idxMaxAcreedor);
                 saldosAcreedores.remove(idxMaxAcreedor);
             } else {

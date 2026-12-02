@@ -31,16 +31,24 @@ public class Gasto extends Movimiento {
         if (pagador != null) {
             pagador.setTotalPagado(pagador.getTotalPagado() + monto);
         }
-        double cuota = calcularPorPersona();
-        for (Roommate b : beneficiarios) {
-            b.setTotalConsumido(b.getTotalConsumido() + cuota);
+        long centavos = Dinero.aCentavos(monto);
+        long cuota = centavos / beneficiarios.size();
+        long residuo = centavos % beneficiarios.size();
+        for (int i = 0; i < beneficiarios.size(); i++) {
+            Roommate beneficiario = beneficiarios.get(i);
+            long parte = cuota + (i < residuo ? 1 : 0);
+            double importe = parte / 100.0;
+            beneficiario.setTotalConsumido(beneficiario.getTotalConsumido() + importe);
+            if (pagador == null) {
+                beneficiario.setTotalPagado(beneficiario.getTotalPagado() + importe);
+            }
         }
     }
 
     @Override
     public String mostrarInformacion() {
         String nombrePagador = (pagador != null) ? pagador.getNombre() : "Fondo Comun";
-        return super.mostrarInformacion() + String.format(" | Cat: %s | Pago: %s | Beneficiarios: %d ($%.2f c/u)",
+        return super.mostrarInformacion() + String.format(" | Cat: %s | Pago: %s | Beneficiarios: %d ($%.2f en promedio)",
                 categoria, nombrePagador, beneficiarios.size(), calcularPorPersona());
     }
 }

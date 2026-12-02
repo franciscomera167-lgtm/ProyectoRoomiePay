@@ -1,5 +1,6 @@
 package negocio;
 
+import modelo.Dinero;
 import modelo.FondoComun;
 import modelo.Gasto;
 import modelo.Roommate;
@@ -27,7 +28,9 @@ public class GestorGastos {
 
     public Gasto registrarGasto(String desc, double monto, String fecha, String categoria,
                                 Roommate pagador, FondoComun fondo, ArrayList<Roommate> beneficiarios) {
-        if (monto <= 0 || beneficiarios.isEmpty()) return null;
+        if (!Dinero.esPositivo(monto) || desc.isBlank() || beneficiarios.isEmpty()) return null;
+        if (fondo == null && pagador == null) return null;
+        if (categorias.stream().noneMatch(c -> c.equalsIgnoreCase(categoria))) return null;
 
         if (fondo != null) {
             if (!fondo.descontar(monto)) {
@@ -35,7 +38,7 @@ public class GestorGastos {
             }
         }
 
-        Gasto nuevo = new Gasto(contadorId++, desc, monto, fecha, categoria, pagador);
+        Gasto nuevo = new Gasto(contadorId++, desc, monto, fecha, categoria, fondo == null ? pagador : null);
         for (Roommate b : beneficiarios) {
             nuevo.agregarBeneficiario(b);
         }
